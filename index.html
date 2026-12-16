@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dheeraj & Karunya — Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Noto+Serif+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FBF6EC;--cream:#F5EDD6;--gold:#D4AF37;--gold-dark:#A67C00;--gold-light:#E8D48B;
+  --maroon:#5A0A14;--maroon-light:#8B1A2B;--brown:#3E1F0D;--brown-light:#6B4226;
+  --green:#2D7A2D;--marigold:#E8A317;--deep-red:#8B0000;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',serif;color:var(--brown);overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background:var(--ivory);
+  background-image:
+    radial-gradient(ellipse at 20% 50%,rgba(212,175,55,.06) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 30%,rgba(212,175,55,.05) 0%,transparent 50%),
+    radial-gradient(ellipse at 50% 80%,rgba(197,155,39,.04) 0%,transparent 50%),
+    repeating-linear-gradient(135deg,transparent,transparent 40px,rgba(212,175,55,.015) 40px,rgba(212,175,55,.015) 41px);
+}
+.cinzel{font-family:'Cinzel Decorative',serif}
+.telugu{font-family:'Noto Serif Telugu',serif}
+
+/* ═══ SCROLL OVERLAY ═══ */
+#scrollOverlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at center,#1a0a04 0%,#0d0503 60%,#000 100%);transition:opacity 1.2s ease,visibility 1.2s ease}
+#scrollOverlay.opened{opacity:0;visibility:hidden;pointer-events:none}
+.scroll-wrap{display:flex;flex-direction:column;align-items:center;width:min(360px,88vw)}
+.scroll-roller{width:100%;height:38px;border-radius:19px;
+  background:linear-gradient(180deg,#E8D48B 0%,#C59B27 30%,#A67C00 60%,#C59B27 80%,#E8D48B 100%);
+  box-shadow:0 4px 20px rgba(197,155,39,.5);position:relative;z-index:2;display:flex;align-items:center;justify-content:center}
+.scroll-roller::before{content:'';position:absolute;inset:6px 20px;border-radius:10px;
+  background:linear-gradient(180deg,rgba(255,255,255,.25) 0%,transparent 50%,rgba(0,0,0,.15) 100%)}
+.scroll-roller-knob{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#E8D48B,#A67C00);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.4),0 1px 3px rgba(0,0,0,.3);margin:0 6px}
+.scroll-body{width:88%;max-height:0;overflow:hidden;
+  background:linear-gradient(180deg,#F5EDD6 0%,#FBF6EC 20%,#FBF6EC 80%,#F5EDD6 100%);
+  border-left:3px solid var(--gold);border-right:3px solid var(--gold);
+  transition:max-height 2.4s cubic-bezier(.22,1,.36,1);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;
+  box-shadow:inset 3px 0 12px rgba(197,155,39,.12),inset -3px 0 12px rgba(197,155,39,.12)}
+.scroll-unrolled .scroll-body{max-height:520px;padding:36px 20px}
+.scroll-body .sb-ganesh{font-size:1rem;color:var(--gold-dark);margin-bottom:10px;letter-spacing:1px}
+.scroll-body .sb-title{font-family:'Cinzel Decorative',serif;font-size:1.5rem;color:var(--maroon);font-weight:700;line-height:1.3;margin:10px 0}
+.scroll-body .sb-names{font-family:'Cinzel Decorative',serif;font-size:1.1rem;color:var(--gold-dark);margin:8px 0;letter-spacing:2px}
+.scroll-body .sb-date{font-size:.95rem;color:var(--brown);margin-top:10px;font-style:italic}
+#scrollBtn{margin-top:30px;border:2px solid var(--gold);background:transparent;color:var(--gold);
+  font-family:'Cinzel Decorative',serif;font-size:.85rem;padding:12px 32px;border-radius:30px;
+  cursor:pointer;letter-spacing:3px;text-transform:uppercase;transition:all .4s ease;animation:btnPulse 2.5s ease-in-out infinite}
+#scrollBtn:hover{background:var(--gold);color:#1a0a04;transform:scale(1.05)}
+#scrollBtn.hidden{opacity:0;pointer-events:none}
+@keyframes btnPulse{0%,100%{box-shadow:0 0 10px rgba(212,175,55,.2)}50%{box-shadow:0 0 25px rgba(212,175,55,.5)}}
+
+/* ═══ MODE SWITCHER ═══ */
+#modeSwitcher{position:fixed;top:16px;right:16px;z-index:100;display:flex;gap:4px;
+  background:rgba(90,10,20,.85);backdrop-filter:blur(8px);border-radius:20px;padding:3px;
+  opacity:0;transition:opacity .6s ease;pointer-events:none}
+#modeSwitcher.visible{opacity:1;pointer-events:auto}
+.mode-btn{border:none;background:transparent;color:var(--gold-light);font-family:'Cinzel Decorative',serif;
+  font-size:.6rem;padding:6px 14px;border-radius:16px;cursor:pointer;letter-spacing:1px;transition:all .3s}
+.mode-btn.active{background:var(--gold);color:var(--maroon)}
+
+/* ═══ MUSIC TOGGLE ═══ */
+#musicToggle{position:fixed;top:16px;left:16px;z-index:100;width:38px;height:38px;border-radius:50%;
+  border:1.5px solid var(--gold);background:rgba(90,10,20,.85);backdrop-filter:blur(8px);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .6s;pointer-events:none}
+#musicToggle.visible{opacity:1;pointer-events:auto}
+#musicToggle svg{width:16px;height:16px;fill:var(--gold)}
+
+/* ═══ PARTICLES ═══ */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.particle{position:absolute;top:-10px;border-radius:50%;background:var(--gold);opacity:.35;animation:floatDown linear infinite}
+@keyframes floatDown{0%{transform:translateY(-10px) rotate(0deg);opacity:.4}50%{opacity:.6}100%{transform:translateY(100vh) rotate(360deg);opacity:0}}
+
+/* ═══ MAIN PAGE ═══ */
+#invitation{display:none;position:relative;z-index:2;width:100%}
+#invitation.visible{display:block;animation:fadeIn 1.2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ═══ HERO ═══ */
+.hero-section{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:url('wedding-assets/temple1.jpg') center center/cover no-repeat;
+  color:var(--cream);padding:60px 24px;overflow:hidden}
+.hero-section::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(13,5,3,.82) 0%,rgba(90,10,20,.75) 30%,rgba(139,26,43,.68) 55%,rgba(90,10,20,.78) 80%,rgba(13,5,3,.88) 100%);
+  pointer-events:none}
+.hero-section::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 40%,rgba(212,175,55,.12) 0%,transparent 60%);pointer-events:none}
+.hero-content{position:relative;z-index:3;text-align:center;max-width:700px}
+.hero-diya-row{display:flex;gap:60px;justify-content:center;margin-bottom:16px}
+.hero-ganesh{font-size:1.1rem;color:var(--gold);letter-spacing:2px;margin-bottom:8px}
+
+/* Couple photo circle */
+.couple-photo-wrap{position:relative;width:220px;height:220px;margin:0 auto 20px;animation:coupleFloat 4s ease-in-out infinite}
+@keyframes coupleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.couple-photo-wrap::before{content:'';position:absolute;inset:-8px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--gold),var(--gold-light),var(--gold-dark),var(--gold),var(--gold-light),var(--gold-dark),var(--gold));
+  animation:borderSpin 8s linear infinite}
+@keyframes borderSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.couple-photo-wrap::after{content:'';position:absolute;inset:-16px;border-radius:50%;
+  box-shadow:0 0 40px rgba(212,175,55,.3),0 0 80px rgba(212,175,55,.15);pointer-events:none}
+.couple-photo{width:220px;height:220px;border-radius:50%;object-fit:cover;position:relative;z-index:1;
+  border:4px solid var(--ivory);box-shadow:0 8px 40px rgba(0,0,0,.4)}
+
+.hero-title{font-family:'Cinzel Decorative',serif;font-size:clamp(1.6rem,4.5vw,2.8rem);font-weight:900;
+  color:var(--gold);line-height:1.2;text-shadow:0 2px 20px rgba(212,175,55,.4);margin-bottom:8px}
+.hero-subtitle{font-size:clamp(.85rem,2.2vw,1.15rem);color:var(--cream);font-style:italic;letter-spacing:1px;margin-bottom:20px;opacity:.85}
+.hero-couple-name{font-family:'Cinzel Decorative',serif;font-size:clamp(1.5rem,4vw,2.4rem);font-weight:700;
+  color:var(--cream);line-height:1.3;text-shadow:0 2px 15px rgba(0,0,0,.3)}
+.hero-ampersand{font-family:'Cinzel Decorative',serif;font-size:clamp(1.2rem,3vw,2rem);color:var(--gold);
+  margin:4px 0;display:block;animation:goldShimmer 3s ease-in-out infinite alternate}
+@keyframes goldShimmer{0%{text-shadow:0 0 10px rgba(212,175,55,.3)}100%{text-shadow:0 0 25px rgba(212,175,55,.7)}}
+.hero-date-badge{margin-top:20px;border:1.5px solid var(--gold);border-radius:40px;padding:12px 32px;
+  display:inline-block;background:rgba(212,175,55,.1)}
+.hero-date-badge .date-text{font-family:'Cinzel Decorative',serif;font-size:clamp(.7rem,1.8vw,.95rem);
+  color:var(--gold);letter-spacing:4px;text-transform:uppercase}
+.hero-venue{font-size:.82rem;color:var(--gold-light);margin-top:4px;opacity:.7;letter-spacing:2px}
+.hero-scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:3;
+  color:var(--gold);opacity:.5;animation:scrollHint 2s ease-in-out infinite;font-size:.75rem;letter-spacing:3px}
+@keyframes scrollHint{0%,100%{transform:translateX(-50%) translateY(0);opacity:.5}50%{transform:translateX(-50%) translateY(8px);opacity:.8}}
+
+/* ═══ DIYA ═══ */
+.diya{display:inline-flex;flex-direction:column;align-items:center}
+.diya-flame{width:10px;height:18px;border-radius:50% 50% 50% 50% / 70% 70% 30% 30%;
+  background:linear-gradient(to top,#FF6B00,#FFD700,#FFF8E1);margin-bottom:-3px;
+  animation:flicker 1.5s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px rgba(255,165,0,.6))}
+@keyframes flicker{0%{transform:scaleY(1) scaleX(1);opacity:1}30%{transform:scaleY(1.15) scaleX(.9)}60%{transform:scaleY(.9) scaleX(1.1);opacity:.85}100%{transform:scaleY(1.05) scaleX(.95);opacity:1}}
+.diya-base{width:28px;height:10px;border-radius:0 0 14px 14px;
+  background:linear-gradient(to bottom,#C59B27,#A67C00);box-shadow:0 2px 8px rgba(197,155,39,.3)}
+
+/* ═══ DECORATIVE MANDALA DIVIDER ═══ */
+.mandala-divider{padding:12px 0;text-align:center;overflow:hidden}
+.mandala-divider img{width:120px;height:120px;animation:mandalaRotate 25s linear infinite;
+  filter:drop-shadow(0 0 15px rgba(212,175,55,.3));opacity:.85}
+@keyframes mandalaRotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.mandala-divider-line{display:flex;align-items:center;justify-content:center;gap:16px}
+.mdl-gold{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* ═══ GOLD FRAME CORNERS ═══ */
+.gold-corner{position:absolute;width:90px;height:70px;background:url('wedding-assets/gold-frame.png') no-repeat;background-size:contain;pointer-events:none;z-index:5}
+.gold-corner.tl{top:-8px;left:-8px}
+.gold-corner.tr{top:-8px;right:-8px;transform:scaleX(-1)}
+.gold-corner.bl{bottom:-8px;left:-8px;transform:scaleY(-1)}
+.gold-corner.br{bottom:-8px;right:-8px;transform:scale(-1,-1)}
+
+/* ═══ SECTION FRAME ═══ */
+.section-frame{position:relative;padding:40px 28px;margin:0 auto;max-width:850px;
+  border:1.5px solid rgba(212,175,55,.3);border-radius:4px;
+  background:linear-gradient(180deg,rgba(251,246,236,.97),rgba(245,237,214,.7),rgba(251,246,236,.97));
+  box-shadow:0 0 60px rgba(212,175,55,.06) inset}
+
+/* ═══ ARCHWAY INVITATION ═══ */
+.arch-section{padding:40px 24px 20px;text-align:center;
+  background:radial-gradient(ellipse at 50% 50%,rgba(212,175,55,.06) 0%,transparent 50%),
+  linear-gradient(180deg,var(--ivory),var(--cream),var(--ivory))}
+.arch-frame{position:relative;max-width:480px;margin:0 auto}
+.arch-frame img{width:100%;display:block}
+.arch-content{position:absolute;top:40%;left:22%;right:22%;bottom:2%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 4px}
+.arch-content .family-line{font-size:clamp(.7rem,1.6vw,.88rem);color:var(--brown-light);font-style:italic;margin-bottom:4px}
+.arch-content .invite-main{font-size:clamp(.72rem,1.5vw,.88rem);color:var(--brown);line-height:1.7;margin-top:4px}
+.arch-content .invite-main strong{color:var(--maroon)}
+.arch-content .invite-blessing{font-size:clamp(.65rem,1.3vw,.78rem);color:var(--gold-dark);font-style:italic;margin-top:6px;line-height:1.6}
+.arch-below{max-width:600px;margin:20px auto 0;text-align:center}
+.arch-below .blessing-telugu{font-family:'Noto Serif Telugu',serif;font-size:clamp(.82rem,1.8vw,.95rem);color:var(--maroon);line-height:2;font-weight:600}
+.arch-below .blessing-en{font-size:clamp(.78rem,1.6vw,.9rem);color:var(--brown);font-style:italic;line-height:1.8;margin-top:8px}
+
+/* ═══ CEREMONY CARDS — HYBRID IMAGE + ANIMATION ═══ */
+.ceremonies-section{padding:50px 24px 40px;text-align:center;
+  background:radial-gradient(ellipse at 50% 50%,rgba(212,175,55,.05) 0%,transparent 50%),
+  linear-gradient(180deg,var(--ivory),var(--cream),var(--ivory))}
+.ceremonies-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:900px;margin:32px auto 0}
+.cer-card{position:relative;overflow:hidden;border-radius:16px;
+  border:2px solid rgba(197,155,39,.5);
+  background:var(--ivory);
+  transition:transform .4s ease,box-shadow .4s ease;
+  box-shadow:0 6px 30px rgba(166,124,0,.1)}
+.cer-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(166,124,0,.2)}
+
+/* Card image panel with overlay animations */
+.cer-card-img{position:relative;width:100%;height:260px;overflow:hidden}
+.cer-card-img img{width:100%;height:100%;object-fit:cover;display:block}
+.cer-card-img .img-overlay{position:absolute;inset:0;pointer-events:none}
+
+/* Engagement — ring sparkles over image */
+.cer-card-img.img-engage .img-overlay{
+  background:linear-gradient(180deg,rgba(26,10,4,.2) 0%,rgba(26,10,4,.35) 100%)}
+.sparkle{position:absolute;width:4px;height:4px;background:#FFD700;border-radius:50%;
+  box-shadow:0 0 8px #FFD700,0 0 16px rgba(255,215,0,.5);animation:sparkleAnim 2s ease-in-out infinite}
+@keyframes sparkleAnim{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1.2)}}
+.ring-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:3rem;
+  filter:drop-shadow(0 0 20px rgba(232,212,139,.8));animation:ringPulse 3s ease-in-out infinite}
+@keyframes ringPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.8}50%{transform:translate(-50%,-50%) scale(1.1);opacity:1}}
+
+/* Sangeeth — dance celebration + music notes */
+.cer-card-img.img-sangeeth{background:linear-gradient(135deg,#2D1B4E,#4A1942,#6B2D5B)}
+.cer-card-img.img-sangeeth img{object-fit:cover}
+.cer-card-img.img-sangeeth .img-overlay{
+  background:linear-gradient(180deg,rgba(45,27,78,.1) 0%,rgba(45,27,78,.3) 100%)}
+.music-note{position:absolute;font-size:1.4rem;color:var(--gold-light);opacity:0;animation:noteRise 4s ease-out infinite;
+  text-shadow:0 0 10px rgba(232,212,139,.5)}
+@keyframes noteRise{0%{opacity:0;transform:translateY(0) rotate(0deg)}20%{opacity:.9}80%{opacity:.6}100%{opacity:0;transform:translateY(-180px) rotate(20deg) translateX(30px)}}
+
+/* Haldi — warm overlay + floating petals */
+.cer-card-img.img-haldi .img-overlay{
+  background:linear-gradient(180deg,rgba(245,166,35,.15) 0%,rgba(196,127,10,.25) 100%)}
+.petal{position:absolute;width:12px;height:12px;border-radius:50%;
+  background:radial-gradient(circle,#FFE082 30%,#FFB300 70%);
+  box-shadow:0 0 8px rgba(255,179,0,.4);opacity:.7;animation:petalFloat 5s ease-in-out infinite}
+@keyframes petalFloat{0%{transform:translateY(0) translateX(0) rotate(0deg);opacity:.7}
+  50%{transform:translateY(-30px) translateX(15px) rotate(180deg);opacity:.9}
+  100%{transform:translateY(0) translateX(0) rotate(360deg);opacity:.7}}
+
+/* Wedding — sacred fire + embers over couple */
+.cer-card-img.img-wedding .img-overlay{
+  background:radial-gradient(ellipse at 50% 90%,rgba(255,107,0,.2) 0%,rgba(90,10,20,.3) 50%,rgba(26,5,8,.4) 100%)}
+.ember{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFD700;
+  box-shadow:0 0 4px #FFD700;animation:emberFloat 3s ease-out infinite}
+@keyframes emberFloat{0%{opacity:1;transform:translateY(0) translateX(0)}
+  100%{opacity:0;transform:translateY(-120px) translateX(var(--ex,20px))}}
+.sacred-glow{position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:200px;height:80px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,165,0,.3) 0%,rgba(255,107,0,.1) 40%,transparent 70%);
+  animation:glowPulse 2s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.5;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.15)}}
+
+/* Reception — diya bokeh + confetti */
+.cer-card-img.img-reception .img-overlay{
+  background:linear-gradient(180deg,rgba(13,5,32,.15) 0%,rgba(13,5,32,.35) 100%)}
+.confetti-p{position:absolute;animation:confettiFall 4s ease-in infinite}
+@keyframes confettiFall{0%{opacity:0;transform:translateY(-20px) rotate(0deg)}10%{opacity:1}
+  100%{opacity:0;transform:translateY(250px) rotate(720deg) translateX(var(--cx,20px))}}
+.shimmer-line{position:absolute;width:1px;height:40px;
+  background:linear-gradient(180deg,transparent,rgba(232,212,139,.6),transparent);
+  animation:shimmerDrop 3s ease-in infinite}
+@keyframes shimmerDrop{0%{opacity:0;transform:translateY(-40px)}30%{opacity:1}100%{opacity:0;transform:translateY(260px)}}
+
+/* Card body */
+.cer-card-body{padding:18px 16px 20px;text-align:center;position:relative;
+  background:linear-gradient(180deg,rgba(251,246,236,.98),rgba(245,237,214,.6))}
+.cer-card-body::before{content:'';position:absolute;top:0;left:12%;right:12%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.cer-card-title{font-family:'Cinzel Decorative',serif;font-size:.92rem;color:var(--gold-dark);letter-spacing:2px;margin-bottom:2px}
+.cer-card-telugu{font-family:'Noto Serif Telugu',serif;font-size:.82rem;color:var(--maroon);margin-bottom:6px}
+.cer-card-date{font-size:.88rem;color:var(--brown);font-weight:600;margin-bottom:2px}
+.cer-card-loc{font-size:.75rem;color:var(--brown-light);font-style:italic;margin-bottom:12px}
+.cal-btn{display:inline-flex;align-items:center;gap:5px;border:1.2px solid var(--gold);
+  background:transparent;color:var(--gold-dark);font-family:'Cormorant Garamond',serif;
+  font-size:.78rem;font-weight:600;padding:6px 14px;border-radius:20px;cursor:pointer;transition:all .3s;letter-spacing:.5px}
+.cal-btn:hover{background:var(--gold);color:white}
+.cal-btn svg{width:13px;height:13px;fill:currentColor}
+
+/* Main event card */
+.cer-card.main-event{grid-column:1/-1;border-color:var(--maroon);border-width:2.5px;
+  max-width:580px;justify-self:center;width:100%;
+  box-shadow:0 8px 40px rgba(90,10,20,.12)}
+.cer-card.main-event .cer-card-img{height:320px}
+.cer-card.main-event .cer-card-title{color:var(--maroon);font-size:1.1rem}
+.cer-card.main-event .cer-card-date{color:var(--maroon);font-size:1rem}
+.cer-card.main-event .cer-card-body::before{background:linear-gradient(90deg,transparent,var(--maroon),transparent)}
+.cer-card-corner{position:absolute;width:32px;height:32px;opacity:.5;z-index:3}
+.cer-card-corner.tl{top:0;left:0}.cer-card-corner.tr{top:0;right:0;transform:rotate(90deg)}
+.cer-card-corner.bl{bottom:0;left:0;transform:rotate(-90deg)}.cer-card-corner.br{bottom:0;right:0;transform:rotate(180deg)}
+
+/* ═══ COUPLE SECTION ═══ */
+.couple-section{padding:50px 24px;text-align:center;
+  background:linear-gradient(180deg,var(--cream),var(--ivory),var(--cream));
+  position:relative;overflow:hidden}
+.couple-section::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 50%,rgba(212,175,55,.06) 0%,transparent 60%);pointer-events:none}
+.couple-banner{position:relative;max-width:500px;margin:0 auto;border-radius:20px;overflow:hidden;
+  border:2.5px solid var(--gold);box-shadow:0 12px 50px rgba(166,124,0,.15)}
+.couple-banner img{width:100%;display:block}
+.couple-banner-overlay{position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 50%,rgba(13,5,3,.6) 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:24px}
+.couple-banner-overlay .names{font-family:'Cinzel Decorative',serif;font-size:clamp(1rem,3vw,1.6rem);
+  color:var(--cream);font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.couple-banner-overlay .amp{font-family:'Cinzel Decorative',serif;color:var(--gold);
+  font-size:clamp(.8rem,2vw,1.1rem);text-shadow:0 0 10px rgba(212,175,55,.4)}
+
+/* ═══ VENUE ═══ */
+.venue-section{padding:50px 24px;text-align:center;
+  background:radial-gradient(ellipse at 50% 50%,rgba(212,175,55,.05) 0%,transparent 60%),
+  linear-gradient(180deg,var(--cream),var(--ivory),var(--cream))}
+.venue-name{font-family:'Cinzel Decorative',serif;font-size:clamp(1rem,2.5vw,1.4rem);color:var(--maroon);letter-spacing:3px;margin-bottom:6px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:24px;
+  font-family:'Cormorant Garamond',serif;font-size:.82rem;font-weight:600;text-decoration:none;cursor:pointer;transition:all .3s;letter-spacing:1px}
+.btn svg{width:15px;height:15px;fill:currentColor}
+.btn-outline{border:1.5px solid var(--gold);color:var(--gold-dark);background:transparent}
+.btn-outline:hover{background:var(--gold);color:white}
+.btn-filled{border:1.5px solid var(--maroon);background:var(--maroon);color:var(--cream)}
+.btn-filled:hover{background:var(--maroon-light)}
+
+/* ═══ COUNTDOWN ═══ */
+.countdown-section{padding:50px 24px;text-align:center;position:relative;overflow:hidden;
+  background:url('wedding-assets/wedding-scene.jpg') center center/cover no-repeat}
+.countdown-section::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(26,10,4,.88) 0%,rgba(90,10,20,.85) 50%,rgba(26,10,4,.9) 100%)}
+.countdown-section>*{position:relative;z-index:2}
+.countdown{display:flex;justify-content:center;gap:clamp(16px,4vw,40px);margin-top:20px}
+.cd-item{text-align:center}
+.cd-num{font-family:'Cinzel Decorative',serif;font-size:clamp(1.8rem,5vw,3rem);color:var(--gold);font-weight:700;line-height:1;text-shadow:0 2px 15px rgba(212,175,55,.4)}
+.cd-label{font-size:.72rem;color:var(--gold-light);letter-spacing:3px;text-transform:uppercase;margin-top:5px;opacity:.7}
+
+/* ═══ FOOTER ═══ */
+.footer-section{padding:50px 24px 30px;text-align:center;background:var(--ivory)}
+
+/* ═══ FADE-UP ═══ */
+.fade-up{opacity:0;transform:translateY(25px);transition:opacity .8s ease,transform .8s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ═══ DIVIDER ═══ */
+.divider{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 0}
+.divider-line{display:inline-block;width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.divider-diamond{width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+
+/* ═══ GARLAND DIVIDER ═══ */
+.garland-divider{padding:16px 0;text-align:center}
+.garland-divider svg{width:min(500px,90vw);height:auto}
+
+/* ═══ REEL MODE ═══ */
+#reelMode{display:none;position:fixed;inset:0;z-index:200;background:#0d0503;align-items:center;justify-content:center;flex-direction:column}
+#reelMode.visible{display:flex}
+.reel-frame{position:relative;width:min(360px,92vw);aspect-ratio:9/16;overflow:hidden;border-radius:16px;
+  background:linear-gradient(180deg,var(--maroon) 0%,#1a0a04 100%);border:2px solid var(--gold)}
+.reel-border-h{position:absolute;left:0;right:0;text-align:center;padding:6px;z-index:5;
+  background:linear-gradient(90deg,transparent,rgba(212,175,55,.15),transparent)}
+.reel-border-h.top{top:0}.reel-border-h.bot{bottom:0}
+.reel-border-h .telugu{font-size:.7rem;color:var(--gold);letter-spacing:2px}
+.reel-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:40px 24px;opacity:0;transform:scale(.92);transition:all .6s ease;pointer-events:none}
+.reel-slide.active{opacity:1;transform:scale(1);pointer-events:auto}
+.reel-slide h2{font-family:'Cinzel Decorative',serif;font-size:.85rem;color:var(--gold);letter-spacing:3px;margin-bottom:14px}
+.reel-event{display:flex;align-items:center;gap:12px;margin:5px 0;opacity:0;transform:translateX(-20px);transition:all .5s ease}
+.reel-event.show{opacity:1;transform:translateX(0)}
+.ev-d{font-family:'Cinzel Decorative',serif;font-size:.65rem;color:var(--gold);min-width:50px;text-align:right}
+.ev-n{font-size:.85rem;color:var(--cream)}
+.couple-name{font-family:'Cinzel Decorative',serif;color:var(--cream);font-weight:700;line-height:1.3}
+.ampersand{font-family:'Cinzel Decorative',serif;color:var(--gold)}
+.reel-controls{display:flex;gap:12px;margin-top:16px}
+.rbtn{border:1.5px solid var(--gold);background:var(--gold);color:var(--maroon);font-family:'Cinzel Decorative',serif;
+  font-size:.7rem;padding:10px 24px;border-radius:24px;cursor:pointer;letter-spacing:2px}
+.rbtn-ghost{border:1.5px solid var(--gold);background:transparent;color:var(--gold);font-family:'Cinzel Decorative',serif;
+  font-size:.7rem;padding:10px 24px;border-radius:24px;cursor:pointer;letter-spacing:2px}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:600px){
+  .ceremonies-grid{grid-template-columns:1fr;gap:18px}
+  .cer-card-img{height:220px}
+  .cer-card.main-event .cer-card-img{height:280px}
+  .hero-diya-row{gap:30px}
+  .cer-card.main-event{max-width:100%}
+  .arch-frame{max-width:340px}
+  .arch-content{top:38%;left:20%;right:20%;font-size:.85em}
+  .gold-corner{width:60px;height:45px}
+  .couple-photo-wrap{width:180px;height:180px}
+  .couple-photo{width:180px;height:180px}
+  .mandala-divider img{width:90px;height:90px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ PARTICLES ═══════ -->
+<div id="particles"></div>
+
+<!-- ═══════ MUSIC TOGGLE ═══════ -->
+<div id="musicToggle" onclick="toggleMusic()">
+  <svg id="iPlay" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55C7.79 13 6 14.79 6 17s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+  <svg id="iMute" viewBox="0 0 24 24" style="display:none"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+</div>
+
+<!-- ═══════ MODE SWITCHER ═══════ -->
+<div id="modeSwitcher">
+  <button class="mode-btn active" id="btnWeb" onclick="setMode('web')">Invite</button>
+  <button class="mode-btn" id="btnReel" onclick="setMode('reel')">Reel</button>
+</div>
+
+<!-- ═══════ SCROLL UNFURL OVERLAY ═══════ -->
+<div id="scrollOverlay">
+  <div class="scroll-wrap" id="scrollWrap">
+    <div class="scroll-roller"><div class="scroll-roller-knob"></div><div class="scroll-roller-knob"></div><div class="scroll-roller-knob"></div></div>
+    <div class="scroll-body">
+      <p class="telugu sb-ganesh">|| శ్రీ గణేశాయ నమః ||</p>
+      <div class="divider"><span class="divider-line" style="width:40px"></span><span class="divider-diamond"></span><span class="divider-line" style="width:40px"></span></div>
+      <p class="sb-title">Wedding Invitation</p>
+      <p class="telugu" style="font-size:.9rem;color:var(--gold-dark)">శుభ వివాహ ఆహ్వానం</p>
+      <p class="sb-names">Dheeraj & Karunya</p>
+      <p class="sb-date">26 February 2027 &bull; Karimnagar</p>
+    </div>
+    <div class="scroll-roller"><div class="scroll-roller-knob"></div><div class="scroll-roller-knob"></div><div class="scroll-roller-knob"></div></div>
+    <button id="scrollBtn" onclick="unfurlScroll()">Open Invitation</button>
+  </div>
+</div>
+
+<!-- ═══════ MAIN INVITATION ═══════ -->
+<div id="invitation">
+
+  <!-- ══ HERO ══ -->
+  <section class="hero-section">
+    <div class="hero-content fade-up">
+      <div class="hero-diya-row">
+        <div class="diya"><div class="diya-flame"></div><div class="diya-base"></div></div>
+        <div class="diya"><div class="diya-flame" style="animation-delay:.5s"></div><div class="diya-base"></div></div>
+      </div>
+      <p class="telugu hero-ganesh">|| శ్రీ గణేశాయ నమః ||</p>
+      <div class="divider" style="margin-bottom:12px"><span class="divider-line" style="background:linear-gradient(90deg,transparent,var(--gold),transparent)"></span><span class="divider-diamond" style="background:var(--gold)"></span><span class="divider-line" style="background:linear-gradient(90deg,transparent,var(--gold),transparent)"></span></div>
+
+      <h1 class="hero-title">Wedding Invitation</h1>
+      <p class="hero-subtitle telugu">శుభ వివాహ ఆహ్వానం</p>
+      <div>
+        <div class="hero-couple-name">Chiranjeevi Dheeraj</div>
+        <span class="hero-ampersand">&amp;</span>
+        <div class="hero-couple-name">Chi. La. Sou. Karunya</div>
+      </div>
+      <div class="hero-date-badge">
+        <div class="date-text">26 February 2027</div>
+        <div class="hero-venue">Karimnagar, Telangana</div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">SCROLL DOWN</div>
+  </section>
+
+  <!-- ══ MANDALA DIVIDER ══ -->
+  <div class="mandala-divider">
+    <div class="mandala-divider-line">
+      <span class="mdl-gold"></span>
+      <img src="wedding-assets/diya-decoration.png" alt="Decorative Mandala">
+      <span class="mdl-gold"></span>
+    </div>
+  </div>
+
+  <!-- ══ INVITATION TEXT INSIDE ARCHWAY ══ -->
+  <section class="arch-section">
+    <div class="arch-frame fade-up">
+      <img src="wedding-assets/archway.jpg" alt="Ornate Indian Arch">
+      <div class="arch-content">
+        <p class="family-line">Together with their families</p>
+        <div class="divider" style="margin:2px 0"><span class="divider-line" style="width:30px"></span><span class="divider-diamond" style="width:4px;height:4px"></span><span class="divider-line" style="width:30px"></span></div>
+        <p class="invite-main">
+          With the blessings of the Almighty,<br>
+          <strong>Chiranjeevi Dheeraj</strong><br>&amp;<br>
+          <strong>Chi. La. Sou. Karunya</strong><br>
+          cordially invite you to celebrate<br>their union in holy matrimony.
+        </p>
+        <p class="invite-blessing telugu">శుభమస్తు &bull; కల్యాణమస్తు</p>
+      </div>
+    </div>
+    <div class="arch-below fade-up" style="margin-top:30px">
+      <p class="blessing-telugu">మంగళం కోసలేంద్రాయ మహనీయ గుణాభ్ధయే<br>చక్రవర్తి తనూజాయ సార్వభౌమాయ మంగళం</p>
+      <div class="divider" style="margin:8px 0"><span class="divider-line" style="width:40px"></span><span class="divider-diamond"></span><span class="divider-line" style="width:40px"></span></div>
+      <p class="blessing-en">May the divine blessings of Lord Ganesha and all the gods<br>shower upon this sacred union with eternal love,<br>prosperity, and happiness.</p>
+      <p style="font-size:.82rem;color:var(--gold-dark);margin-top:10px;font-weight:600">~ With love from both families ~</p>
+    </div>
+  </section>
+
+  <!-- ══ MANDALA DIVIDER ══ -->
+  <div class="mandala-divider">
+    <div class="mandala-divider-line">
+      <span class="mdl-gold"></span>
+      <img src="wedding-assets/diya-decoration.png" alt="Decorative Mandala">
+      <span class="mdl-gold"></span>
+    </div>
+  </div>
+
+  <!-- ══ CEREMONY CARDS — HYBRID IMAGE + ANIMATION ══ -->
+  <section class="ceremonies-section">
+    <div class="section-frame" style="position:relative">
+      <div class="gold-corner tl"></div>
+      <div class="gold-corner tr"></div>
+      <div class="gold-corner bl"></div>
+      <div class="gold-corner br"></div>
+
+      <h2 class="cinzel fade-up" style="font-size:clamp(.9rem,2.5vw,1.2rem);color:var(--maroon);letter-spacing:3px">Wedding Celebrations</h2>
+      <p class="telugu fade-up" style="font-size:.9rem;color:var(--gold-dark);margin-top:4px">వివాహ వేడుకలు</p>
+
+      <div class="ceremonies-grid">
+
+        <!-- Shubha Muhurtham (MAIN) — Couple under arch + sacred fire glow + embers -->
+        <div class="cer-card main-event fade-up">
+          <div class="cer-card-img img-wedding">
+            <img src="wedding-assets/indian-couple.png" alt="Shubha Muhurtham — The Sacred Union">
+            <div class="img-overlay">
+              <div class="sacred-glow"></div>
+              <div class="ember" style="bottom:60px;left:42%;--ex:-20px;animation-delay:0s"></div>
+              <div class="ember" style="bottom:65px;left:48%;--ex:25px;animation-delay:.4s"></div>
+              <div class="ember" style="bottom:70px;left:52%;--ex:-30px;animation-delay:.8s"></div>
+              <div class="ember" style="bottom:55px;left:55%;--ex:15px;animation-delay:1.2s"></div>
+              <div class="ember" style="bottom:75px;left:45%;--ex:-10px;animation-delay:1.6s"></div>
+              <div class="ember" style="bottom:62px;left:40%;--ex:35px;animation-delay:2s"></div>
+              <div class="ember" style="bottom:68px;left:58%;--ex:-25px;animation-delay:2.4s"></div>
+              <div class="ember" style="bottom:50px;left:50%;--ex:18px;animation-delay:.6s"></div>
+              <div class="sparkle" style="top:10%;left:15%;animation-delay:0s;background:#fff;box-shadow:0 0 8px #fff"></div>
+              <div class="sparkle" style="top:15%;right:15%;animation-delay:.7s;width:5px;height:5px;background:#fff;box-shadow:0 0 8px #fff"></div>
+              <div class="sparkle" style="top:30%;left:10%;animation-delay:1.4s;background:#fff;box-shadow:0 0 8px #fff"></div>
+              <div class="sparkle" style="top:35%;right:10%;animation-delay:2.1s;width:5px;height:5px;background:#fff;box-shadow:0 0 8px #fff"></div>
+            </div>
+          </div>
+          <div class="cer-card-body">
+            <div class="cer-card-title">Shubha Muhurtham</div>
+            <div class="cer-card-telugu" style="font-weight:700;font-size:.92rem">శుభ ముహూర్తం</div>
+            <div class="cer-card-date">26 February 2027</div>
+            <div class="cer-card-loc">Karimnagar, Telangana</div>
+            <button class="cal-btn" onclick="addToCalendar('Shubha Muhurtham - Dheeraj %26 Karunya Wedding','20270226','20270227')" style="border-color:var(--maroon);color:var(--maroon)"><svg viewBox="0 0 24 24" style="fill:var(--maroon)"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg>Add to Calendar</button>
+          </div>
+        </div>
+
+        <!-- Nischayathartham — Engagement photo + ring sparkles -->
+        <div class="cer-card fade-up">
+          <div class="cer-card-img img-engage">
+            <img src="wedding-assets/engagement.jpg" alt="Engagement Ceremony">
+            <div class="img-overlay">
+              <span class="ring-icon">&#128141;</span>
+              <div class="sparkle" style="top:15%;left:20%;animation-delay:0s"></div>
+              <div class="sparkle" style="top:25%;right:18%;animation-delay:.4s;width:5px;height:5px"></div>
+              <div class="sparkle" style="top:60%;left:15%;animation-delay:.8s"></div>
+              <div class="sparkle" style="top:70%;right:22%;animation-delay:1.2s;width:6px;height:6px"></div>
+              <div class="sparkle" style="top:40%;left:50%;animation-delay:1.6s"></div>
+              <div class="sparkle" style="bottom:20%;left:35%;animation-delay:.6s;width:5px;height:5px"></div>
+            </div>
+          </div>
+          <div class="cer-card-body">
+            <div class="cer-card-title">Nischayathartham</div>
+            <div class="cer-card-telugu">నిశ్చయతార్థం</div>
+            <div class="cer-card-date">10 February 2027</div>
+            <div class="cer-card-loc">Karimnagar, Telangana</div>
+            <button class="cal-btn" onclick="addToCalendar('Nischayathartham - Dheeraj %26 Karunya','20270210','20270211')"><svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg>Add to Calendar</button>
+          </div>
+        </div>
+
+        <!-- Sangeeth — Dance celebration + music notes -->
+        <div class="cer-card fade-up">
+          <div class="cer-card-img img-sangeeth">
+            <img src="wedding-assets/sangeeth.jpg" alt="Sangeeth — Dance & Celebration">
+            <div class="img-overlay">
+              <div class="music-note" style="bottom:30px;left:10%;animation-delay:0s;font-size:1.6rem">&#9835;</div>
+              <div class="music-note" style="bottom:20px;left:30%;animation-delay:.8s;font-size:1.2rem">&#9834;</div>
+              <div class="music-note" style="bottom:40px;left:50%;animation-delay:1.6s;font-size:1.8rem">&#9836;</div>
+              <div class="music-note" style="bottom:25px;left:70%;animation-delay:2.4s;font-size:1.3rem">&#9834;</div>
+              <div class="music-note" style="bottom:35px;left:85%;animation-delay:.4s;font-size:1.5rem">&#9835;</div>
+              <div class="music-note" style="bottom:28px;left:20%;animation-delay:2s;font-size:1.1rem">&#9836;</div>
+            </div>
+          </div>
+          <div class="cer-card-body">
+            <div class="cer-card-title">Sangeeth</div>
+            <div class="cer-card-telugu">సంగీత్</div>
+            <div class="cer-card-date">24 February 2027</div>
+            <div class="cer-card-loc">Karimnagar, Telangana</div>
+            <button class="cal-btn" onclick="addToCalendar('Sangeeth - Dheeraj %26 Karunya','20270224','20270225')"><svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg>Add to Calendar</button>
+          </div>
+        </div>
+
+        <!-- Haldi — Haldi photo + floating marigold petals -->
+        <div class="cer-card fade-up">
+          <div class="cer-card-img img-haldi">
+            <img src="wedding-assets/haldi.jpg" alt="Haldi Ceremony">
+            <div class="img-overlay">
+              <div class="petal" style="top:10%;left:15%;animation-delay:0s"></div>
+              <div class="petal" style="top:20%;right:12%;animation-delay:.8s;width:10px;height:10px"></div>
+              <div class="petal" style="top:50%;left:8%;animation-delay:1.6s;width:14px;height:14px"></div>
+              <div class="petal" style="top:60%;right:18%;animation-delay:2.4s"></div>
+              <div class="petal" style="top:35%;left:45%;animation-delay:.4s;width:10px;height:10px"></div>
+              <div class="petal" style="bottom:15%;left:30%;animation-delay:1.2s;width:14px;height:14px"></div>
+              <div class="petal" style="bottom:25%;right:30%;animation-delay:2s"></div>
+            </div>
+          </div>
+          <div class="cer-card-body">
+            <div class="cer-card-title">Haldi</div>
+            <div class="cer-card-telugu">పసుపు కుంకుమ</div>
+            <div class="cer-card-date">25 February 2027</div>
+            <div class="cer-card-loc">Karimnagar, Telangana</div>
+            <button class="cal-btn" onclick="addToCalendar('Haldi - Dheeraj %26 Karunya','20270225','20270226')"><svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg>Add to Calendar</button>
+          </div>
+        </div>
+
+        <!-- Reception — Diya bokeh + shimmer + confetti -->
+        <div class="cer-card fade-up">
+          <div class="cer-card-img img-reception">
+            <img src="wedding-assets/wedding-scene.jpg" alt="Festive Diya Celebration">
+            <div class="img-overlay">
+              <div class="confetti-p" style="top:0;left:10%;width:7px;height:4px;background:#FFD700;--cx:30px;animation-delay:0s"></div>
+              <div class="confetti-p" style="top:0;left:25%;width:5px;height:7px;background:#FF69B4;--cx:-20px;animation-delay:.5s"></div>
+              <div class="confetti-p" style="top:0;left:40%;width:6px;height:5px;background:#87CEEB;--cx:25px;animation-delay:1s"></div>
+              <div class="confetti-p" style="top:0;left:55%;width:5px;height:6px;background:#FFD700;--cx:-15px;animation-delay:1.5s"></div>
+              <div class="confetti-p" style="top:0;left:70%;width:7px;height:4px;background:#E8D48B;--cx:20px;animation-delay:2s"></div>
+              <div class="confetti-p" style="top:0;left:85%;width:5px;height:5px;background:#FF69B4;--cx:-25px;animation-delay:2.5s"></div>
+              <div class="shimmer-line" style="left:20%;animation-delay:0s"></div>
+              <div class="shimmer-line" style="left:40%;animation-delay:.8s"></div>
+              <div class="shimmer-line" style="left:60%;animation-delay:1.6s"></div>
+              <div class="shimmer-line" style="left:80%;animation-delay:2.4s"></div>
+            </div>
+          </div>
+          <div class="cer-card-body">
+            <div class="cer-card-title">Wedding Reception</div>
+            <div class="cer-card-telugu">వివాహ విందు</div>
+            <div class="cer-card-date">27 February 2027</div>
+            <div class="cer-card-loc">Karimnagar, Telangana</div>
+            <button class="cal-btn" onclick="addToCalendar('Wedding Reception - Dheeraj %26 Karunya','20270227','20270228')"><svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg>Add to Calendar</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MANDALA DIVIDER ══ -->
+  <div class="mandala-divider">
+    <div class="mandala-divider-line">
+      <span class="mdl-gold"></span>
+      <img src="wedding-assets/diya-decoration.png" alt="Decorative Mandala">
+      <span class="mdl-gold"></span>
+    </div>
+  </div>
+
+  <!-- ══ VENUE ══ -->
+  <section class="venue-section">
+    <div class="section-frame" style="max-width:600px;position:relative">
+      <div class="gold-corner tl"></div>
+      <div class="gold-corner tr"></div>
+      <div class="gold-corner bl"></div>
+      <div class="gold-corner br"></div>
+      <h2 class="cinzel fade-up" style="font-size:clamp(.85rem,2vw,1.1rem);color:var(--gold-dark);letter-spacing:3px;margin-bottom:12px">Venue</h2>
+      <div class="venue-name fade-up">Karimnagar, Telangana</div>
+      <p class="fade-up" style="font-size:.85rem;color:var(--brown-light);font-style:italic;margin-bottom:16px">Venue details to be announced</p>
+      <div class="btn-row fade-up">
+        <a class="btn btn-outline" href="https://maps.google.com/?q=Karimnagar,Telangana" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>View on Maps</a>
+        <a class="btn btn-outline" href="https://maps.google.com/maps/dir//Karimnagar,Telangana" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.71 11.29l-9-9c-.39-.39-1.02-.39-1.41 0l-9 9c-.39.39-.39 1.02 0 1.41l9 9c.39.39 1.02.39 1.41 0l9-9c.39-.38.39-1.01 0-1.41zM14 14.5V12h-4v3H8v-4c0-.55.45-1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>Get Directions</a>
+        <a class="btn btn-filled" href="https://wa.me/?text=We%20are%20delighted%20to%20attend%20Dheeraj%20%26%20Karunya%27s%20wedding!" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.832-1.438A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a8 8 0 01-4.243-1.214l-.293-.175-3.07.805.82-2.993-.192-.304A7.963 7.963 0 014 12a8 8 0 1116 0 8 8 0 01-8 8z"/></svg>RSVP</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ COUNTDOWN ══ -->
+  <section class="countdown-section">
+    <div style="max-width:800px;margin:0 auto;position:relative;z-index:2">
+      <h2 class="cinzel fade-up" style="font-size:clamp(.8rem,2vw,1rem);color:var(--gold);letter-spacing:4px;margin-bottom:8px">Counting Down To</h2>
+      <p class="telugu fade-up" style="font-size:.9rem;color:var(--gold-light);opacity:.8">శుభ ముహూర్తం &bull; 26 ఫిబ్రవరి 2027</p>
+      <div class="countdown fade-up" id="countdown">
+        <div class="cd-item"><div class="cd-num" id="cD">--</div><div class="cd-label">Days</div></div>
+        <div class="cd-item"><div class="cd-num" id="cH">--</div><div class="cd-label">Hours</div></div>
+        <div class="cd-item"><div class="cd-num" id="cM">--</div><div class="cd-label">Minutes</div></div>
+        <div class="cd-item"><div class="cd-num" id="cS">--</div><div class="cd-label">Seconds</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <section class="footer-section">
+    <div style="max-width:800px;margin:0 auto" class="fade-up">
+      <div class="garland-divider" style="padding:0 0 12px">
+        <svg viewBox="0 0 300 35" fill="none" style="width:min(280px,80vw)"><path d="M5,5 Q30,1 55,5 Q80,1 105,5 Q130,1 155,5 Q180,1 205,5 Q230,1 255,5 Q280,1 295,5" stroke="#2D7A2D" stroke-width="1.5" fill="none"/><g fill="#2D7A2D" opacity=".6"><ellipse cx="30" cy="14" rx="5" ry="10" transform="rotate(-10 30 14)"/><ellipse cx="80" cy="14" rx="5" ry="10" transform="rotate(8 80 14)"/><ellipse cx="130" cy="14" rx="5" ry="10" transform="rotate(-6 130 14)"/><ellipse cx="180" cy="14" rx="5" ry="10" transform="rotate(10 180 14)"/><ellipse cx="230" cy="14" rx="5" ry="10" transform="rotate(-8 230 14)"/><ellipse cx="275" cy="14" rx="5" ry="10" transform="rotate(6 275 14)"/></g><g fill="#E8A317"><circle cx="55" cy="30" r="2.5"/><circle cx="155" cy="30" r="2.5"/><circle cx="255" cy="30" r="2.5"/></g></svg>
+      </div>
+      <p class="telugu" style="font-size:clamp(.82rem,2vw,1rem);color:var(--gold-dark);font-style:italic;line-height:1.8">సీతారాముల కల్యాణం చూడరారండి అందరూ</p>
+      <p style="font-size:.82rem;color:var(--gold-dark);font-style:italic;margin-top:6px">With love &amp; blessings from both families</p>
+      <div style="display:flex;justify-content:center;gap:50px;margin-top:16px">
+        <div class="diya"><div class="diya-flame" style="animation-delay:.3s"></div><div class="diya-base"></div></div>
+        <div class="diya"><div class="diya-flame" style="animation-delay:.8s"></div><div class="diya-base"></div></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ═══════ REEL MODE ═══════ -->
+<div id="reelMode">
+  <div class="reel-frame">
+    <div class="reel-border-h top"><span class="telugu">|| శ్రీ గణేశాయ నమః ||</span></div>
+    <div class="reel-border-h bot"><span class="telugu">ధీరజ్ &#9829; కరుణ్య</span></div>
+    <div class="reel-slide" id="rs1"><div class="diya" style="margin-bottom:16px"><div class="diya-flame"></div><div class="diya-base"></div></div><p class="telugu" style="font-size:1.2rem;color:var(--gold-dark);line-height:2">|| శ్రీ గణేశాయ నమః ||</p><div class="divider" style="margin:12px 0"><span class="divider-line"></span><span class="divider-diamond"></span><span class="divider-line"></span></div><p class="telugu" style="font-size:1.3rem;line-height:1.5;color:var(--gold)">శుభ వివాహ<br>ఆహ్వానం</p></div>
+    <div class="reel-slide" id="rs2"><p class="cinzel" style="font-size:.65rem;color:var(--gold-dark);text-transform:uppercase;letter-spacing:3px;margin-bottom:16px">Together with their families</p><div class="couple-name" style="font-size:1.4rem">Chiranjeevi<br>Dheeraj</div><span class="ampersand" style="font-size:1.1rem;margin:6px 0">&amp;</span><div class="couple-name" style="font-size:1.4rem">Chi. La. Sou.<br>Karunya</div></div>
+    <div class="reel-slide" id="rs3"><h2>Celebrations</h2><div class="reel-event" id="re1"><div class="ev-d">FEB 10</div><div class="ev-n">Nischayathartham</div></div><div class="reel-event" id="re2"><div class="ev-d">FEB 24</div><div class="ev-n">Sangeeth</div></div><div class="reel-event" id="re3"><div class="ev-d">FEB 25</div><div class="ev-n">Haldi</div></div><div class="reel-event" id="re4" style="margin:8px 0;padding:6px;border:1.5px solid var(--maroon);border-radius:5px"><div class="ev-d" style="color:var(--maroon)">FEB 26</div><div class="ev-n" style="font-size:.95rem">Shubha Muhurtham</div></div><div class="reel-event" id="re5"><div class="ev-d">FEB 27</div><div class="ev-n">Reception</div></div></div>
+    <div class="reel-slide" id="rs4"><div class="diya" style="margin-bottom:12px"><div class="diya-flame"></div><div class="diya-base"></div></div><p class="cinzel" style="font-size:.7rem;color:var(--gold-dark);letter-spacing:4px;text-transform:uppercase;margin-bottom:14px">Save the Date</p><div style="font-family:'Cinzel Decorative',serif;font-size:2.8rem;color:var(--maroon);font-weight:900;line-height:1">26</div><div style="font-family:'Cinzel Decorative',serif;font-size:.95rem;color:var(--gold-dark);letter-spacing:3px;margin:4px 0">FEBRUARY</div><div style="font-family:'Cinzel Decorative',serif;font-size:1.3rem;color:var(--maroon);letter-spacing:2px">2027</div><div class="divider" style="margin:16px 0"><span class="divider-line"></span><span class="divider-diamond"></span><span class="divider-line"></span></div><p style="font-size:.85rem;color:var(--brown);font-style:italic">Karimnagar, Telangana</p></div>
+  </div>
+  <div class="reel-controls"><button class="rbtn" onclick="playReel()">&#9654; Play Reel</button><button class="rbtn-ghost" onclick="setMode('web')">&larr; Back</button></div>
+</div>
+
+<audio id="bgMusic" loop preload="auto"><source src="music.mp3" type="audio/mpeg"></audio>
+
+<script>
+!function(){var c=document.getElementById('particles');for(var i=0;i<35;i++){var p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.width=p.style.height=(1.5+Math.random()*3)+'px';p.style.animationDuration=(6+Math.random()*8)+'s';p.style.animationDelay=Math.random()*10+'s';c.appendChild(p)}}();
+
+var scrollOpened=false;
+function unfurlScroll(){
+  if(scrollOpened)return;scrollOpened=true;
+  document.getElementById('scrollBtn').classList.add('hidden');
+  document.getElementById('scrollWrap').classList.add('scroll-unrolled');
+  setTimeout(function(){
+    document.getElementById('scrollOverlay').classList.add('opened');
+    document.getElementById('invitation').classList.add('visible');
+    document.getElementById('modeSwitcher').classList.add('visible');
+    initObs();startCD();startMusic();
+  },2800);
+}
+
+var playing=false;
+function startMusic(){
+  var a=document.getElementById('bgMusic');a.volume=.4;
+  a.play().then(function(){playing=true;document.getElementById('musicToggle').classList.add('visible')})
+  .catch(function(){document.getElementById('musicToggle').classList.add('visible')});
+}
+function toggleMusic(){
+  var a=document.getElementById('bgMusic');
+  if(playing){a.pause();playing=false;document.getElementById('iPlay').style.display='none';document.getElementById('iMute').style.display='block'}
+  else{a.play();playing=true;document.getElementById('iPlay').style.display='block';document.getElementById('iMute').style.display='none'}
+}
+
+function initObs(){
+  var obs=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting)en.target.classList.add('visible')})},{threshold:.1});
+  document.querySelectorAll('.fade-up').forEach(function(el){obs.observe(el)});
+  setTimeout(function(){document.querySelectorAll('.fade-up').forEach(function(el){el.classList.add('visible')})},3000);
+}
+
+function addToCalendar(title,startDate,endDate){
+  window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+startDate+'/'+endDate+'&details='+encodeURIComponent('You are cordially invited to the wedding celebrations of Dheeraj & Karunya.')+'&location='+encodeURIComponent('Karimnagar, Telangana, India'),'_blank');
+}
+
+function startCD(){
+  var t=new Date('2027-02-26T00:00:00+05:30').getTime();
+  !function u(){var d=t-Date.now();if(d<=0){document.getElementById('countdown').innerHTML='<p class="cinzel" style="font-size:1rem;color:var(--gold)">The Auspicious Day Has Arrived!</p>';return}document.getElementById('cD').textContent=Math.floor(d/864e5);document.getElementById('cH').textContent=String(Math.floor(d%864e5/36e5)).padStart(2,'0');document.getElementById('cM').textContent=String(Math.floor(d%36e5/6e4)).padStart(2,'0');document.getElementById('cS').textContent=String(Math.floor(d%6e4/1e3)).padStart(2,'0');requestAnimationFrame(function(){setTimeout(u,1000)})}();
+}
+
+function setMode(m){document.getElementById('btnWeb').classList.toggle('active',m==='web');document.getElementById('btnReel').classList.toggle('active',m==='reel');document.getElementById('invitation').style.display=m==='web'?'block':'none';document.getElementById('reelMode').classList.toggle('visible',m==='reel');if(m==='reel')playReel()}
+
+var rt=null;
+function playReel(){if(rt)clearTimeout(rt);['rs1','rs2','rs3','rs4'].forEach(function(id){document.getElementById(id).classList.remove('active')});['re1','re2','re3','re4','re5'].forEach(function(id){document.getElementById(id).classList.remove('show')});var idx=0,slides=['rs1','rs2','rs3','rs4'];!function next(){slides.forEach(function(id){document.getElementById(id).classList.remove('active')});document.getElementById(slides[idx]).classList.add('active');if(idx===2)['re1','re2','re3','re4','re5'].forEach(function(id,i){setTimeout(function(){document.getElementById(id).classList.add('show')},400+i*500)});idx++;if(idx<slides.length){var dl=[4000,5000,7000];rt=setTimeout(next,dl[idx-1])}}()}
+</script>
+</body>
+</html>
