@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#35121a">
-  <meta name="description" content="Join Dheeraj Kumar Bondugula and Karunya Thanuku for their wedding celebrations in Karimnagar, Telangana, India.">
+  <meta name="description" content="Join Dheeraj Kumar Bondugula and Karunya Thanuku for their wedding celebrations in Godavarikhani, Telangana, India.">
   <title>Dheeraj Kumar Bondugula &amp; Karunya Thanuku — Wedding Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -289,13 +289,19 @@
       max-width: 700px; margin: 26px auto 0;
     }
     .family-detail { margin: 0; padding: 20px 16px; border: 1px solid rgba(157, 116, 65, .34); background: rgba(255, 255, 255, .54); text-align: center; }
+    .family-detail-heading { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 8px; }
     .family-detail-name { margin: 0; color: var(--wine); font: 600 clamp(1.25rem, 2.5vw, 1.65rem)/1.15 var(--display); }
+    .family-qualification { color: #987448; font: 500 .58rem var(--serif); letter-spacing: .12em; white-space: nowrap; }
     .family-detail-parents { margin: 9px 0 0; color: #71625a; font-size: 1rem; line-height: 1.55; }
     .family-invite { margin: 24px auto 0; color: #57443b; font-size: 1.12rem; line-height: 1.6; text-align: center; }
     .family-wishes { margin: 18px auto 0; color: #806344; font-size: 1rem; line-height: 1.6; text-align: center; }
     .family-wishes span, .family-wishes strong { display: block; }
     .family-wishes span { font: 500 .58rem var(--serif); letter-spacing: .16em; text-transform: uppercase; }
     .family-wishes strong { margin-top: 5px; color: var(--wine); font-weight: 600; }
+    .family-sister { margin: 18px auto 0; padding-top: 16px; border-top: 1px solid rgba(157, 116, 65, .25); text-align: center; }
+    .family-sister-label { margin: 0; color: #987448; font: 500 .58rem var(--serif); letter-spacing: .16em; text-transform: uppercase; }
+    .family-sister-names { margin: 7px 0 0; color: var(--wine); font: 600 1.18rem/1.35 var(--display); }
+    .family-sister-child { margin: 4px 0 0; color: #71625a; font-size: .96rem; line-height: 1.5; }
     .blessing-mantra { margin: 20px 0 0; color: #86633c; font-size: .9rem; line-height: 1.9; text-align: center; }
 
     .celebrations { background: linear-gradient(180deg, var(--ivory), #f2e8d8 52%, var(--ivory)); }
@@ -324,7 +330,7 @@
     .calendar-btn:hover, .calendar-btn:focus-visible { color: var(--paper); background: var(--wine); }
     .event-emblem { width: 54px; aspect-ratio: 1; display: grid; place-items: center; border: 1px solid rgba(157, 116, 65, .34); border-radius: 50%; color: #a77a44; background: rgba(247, 239, 223, .8); }
     .event-emblem svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    .event-card.nischayathartham.in-view .event-emblem svg { animation: ringLift 3s ease-in-out infinite; }
+    .event-card.engagement.in-view .event-emblem svg { animation: ringLift 3s ease-in-out infinite; }
     .event-card.sangeeth.in-view .event-emblem svg { animation: noteSway 2.6s ease-in-out infinite; transform-origin: center; }
     .event-card.haldi.in-view .event-emblem svg { animation: petalTurn 8s ease-in-out infinite; transform-origin: center; }
     .event-card.main-event.in-view .event-emblem svg { animation: fireDance 1s ease-in-out infinite alternate; transform-origin: 50% 85%; }
@@ -335,7 +341,10 @@
     .venue-card::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(119, 83, 48, .12); pointer-events: none; }
     .venue-name { margin: 24px 0 0; color: var(--wine); font: 500 clamp(1.65rem, 4vw, 2.4rem) var(--display); }
     .venue-note { margin: 6px 0 0; color: var(--muted); font-size: 1.05rem; font-style: italic; }
+    .venue-destination + .venue-destination { margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(119, 83, 48, .2); }
     .venue-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+    .venue-destination .venue-actions { margin-top: 18px; }
+    .venue-rsvp { margin-top: 24px; }
     .venue-link { display: inline-flex; align-items: center; gap: 8px; padding: 11px 17px; border: 1px solid rgba(80, 29, 39, .35); color: var(--wine); text-decoration: none; font-size: 1rem; transition: transform .3s ease, color .3s ease, background .3s ease; }
     .venue-link:hover, .venue-link:focus-visible { transform: translateY(-2px); color: var(--paper); background: var(--wine); }
 
@@ -534,7 +543,7 @@
           <h1 id="heroTitle" class="reveal" tabindex="-1"><span>Dheeraj Kumar Bondugula</span><i class="hero-ampersand">Weds</i><span>Karunya Thanuku</span></h1>
           <p class="hero-telugu telugu reveal">శుభ వివాహ ఆహ్వానం</p>
           <p class="hero-date reveal"><span class="hero-date-day">24</span><span>Wednesday &bull; February 2027</span></p>
-          <p class="hero-place reveal">Karimnagar, Telangana</p>
+          <p class="hero-place reveal">Godavarikhani, Telangana</p>
         </div>
         <div class="countdown" id="countdown" aria-label="Countdown to the wedding">
           <div class="countdown-item"><div class="countdown-number" id="cD">--</div><div class="countdown-label">Days</div></div>
@@ -634,16 +643,26 @@
         <p class="blessing-copy reveal">With the blessings of the Almighty and our families</p>
         <div class="family-details reveal">
           <div class="family-detail">
-            <p class="family-detail-name">Chi. Dheeraj Kumar Bondugula</p>
+            <div class="family-detail-heading">
+              <p class="family-detail-name">Chi. Dheeraj Kumar Bondugula</p>
+              <span class="family-qualification">B.Tech</span>
+            </div>
             <p class="family-detail-parents">S/o Gourishankar Bondugula and Jyothi Bondugula</p>
           </div>
           <div class="family-detail">
-            <p class="family-detail-name">Chi. La. Sou. Karunya Thanuku</p>
-            <p class="family-detail-parents">D/o Sampath Kumar Thanuku and Manjula Devi Thanuku</p>
+            <div class="family-detail-heading">
+              <p class="family-detail-name">Chi. La. Sou. Karunya Thanuku</p>
+              <span class="family-qualification">BBA, MBA</span>
+            </div>
+            <p class="family-detail-parents">D/o Sampath Kumar Thanuku and Manjula Rani Thanuku</p>
           </div>
         </div>
         <p class="family-invite reveal">They request the pleasure of your company at their wedding celebrations.</p>
-        <p class="family-wishes reveal"><span>Best wishes from</span><strong>Dilip Kumar Bondugula and Bhuvaneshwari Bondugula</strong></p>
+        <p class="family-wishes reveal"><span>Best wishes from</span><strong>Dilip Kumar Bondugula &amp; Bhuvaneshwari Bondugula</strong></p>
+        <div class="family-sister reveal">
+          <p class="family-sister-names">Srujan Aitha &amp; Samykya Aitha</p>
+          <p class="family-sister-child">Yuvin Narsimha</p>
+        </div>
         <p class="blessing-mantra telugu reveal">మంగళం కోసలేంద్రాయ మహనీయ గుణాభ్ధయే<br>చక్రవర్తి తనూజాయ సార్వభౌమాయ మంగళం</p>
       </div>
     </section>
@@ -660,8 +679,8 @@
               <p class="event-date">Monday</p>
               <h3 class="event-title">Engagement</h3>
               <p class="event-telugu telugu">నిశ్చితార్థం</p>
-              <p class="event-place">Karimnagar, Telangana</p>
-              <button class="calendar-btn" data-title="Engagement - Dheeraj Kumar Bondugula & Karunya Thanuku" data-start="20270208" data-end="20270209">Add to Calendar</button>
+              <p class="event-place">Godavarikhani, Telangana</p>
+              <button class="calendar-btn" data-title="Engagement - Dheeraj Kumar Bondugula & Karunya Thanuku" data-start="20270208" data-end="20270209" data-location="Godavarikhani, Telangana, India">Add to Calendar</button>
             </div>
             <span class="event-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M18 18l6-8 6 8M14 22a14 14 0 1 0 20 0l-3-4H17z"/><path d="M21 10h6m-3 0v6"/></svg></span>
           </article>
@@ -672,7 +691,7 @@
               <h3 class="event-title">Sangeeth</h3>
               <p class="event-telugu telugu">సంగీత్</p>
               <p class="event-place">Karimnagar, Telangana</p>
-              <button class="calendar-btn" data-title="Sangeeth - Dheeraj Kumar Bondugula & Karunya Thanuku" data-start="20270222" data-end="20270223">Add to Calendar</button>
+              <button class="calendar-btn" data-title="Sangeeth - Dheeraj Kumar Bondugula & Karunya Thanuku" data-start="20270222" data-end="20270223" data-location="Karimnagar, Telangana, India">Add to Calendar</button>
             </div>
             <span class="event-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M28 10v23a5 5 0 1 1-3-4V15l13-3v17a5 5 0 1 1-3-4V9z"/></svg></span>
           </article>
@@ -683,7 +702,7 @@
               <h3 class="event-title">Haldi</h3>
               <p class="event-telugu telugu">పసుపు కుంకుమ</p>
               <p class="event-place">Karimnagar, Telangana</p>
-              <button class="calendar-btn" data-title="Haldi - Dheeraj Kumar Bondugula & Karunya Thanuku" data-start="20270223" data-end="20270224">Add to Calendar</button>
+              <button class="calendar-btn" data-title="Haldi - Dheeraj Kumar Bondugula & Karunya Thanuku" data-start="20270223" data-end="20270224" data-location="Karimnagar, Telangana, India">Add to Calendar</button>
             </div>
             <span class="event-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 37c-9-5-14-12-11-18 2-4 7-5 11-2 4-3 9-2 11 2 3 6-2 13-11 18z"/><path d="M24 17c0-5 3-8 7-10m-7 10c0-5-3-8-7-10m7 10V8"/></svg></span>
           </article>
@@ -693,8 +712,8 @@
               <p class="event-date">Wednesday &bull; The wedding day</p>
               <h3 class="event-title">Shubha Muhurtham</h3>
               <p class="event-telugu telugu">శుభ ముహూర్తం</p>
-              <p class="event-place">Karimnagar, Telangana</p>
-              <button class="calendar-btn" data-title="Shubha Muhurtham - Dheeraj Kumar Bondugula & Karunya Thanuku Wedding" data-start="20270224" data-end="20270225">
+              <p class="event-place">Godavarikhani, Telangana</p>
+              <button class="calendar-btn" data-title="Shubha Muhurtham - Dheeraj Kumar Bondugula & Karunya Thanuku Wedding" data-start="20270224" data-end="20270225" data-location="Godavarikhani, Telangana, India">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 15H5V9h14zM7 11h3v3H7zm5 0h3v3h-3z"/></svg>
                 Add to Calendar
               </button>
@@ -708,7 +727,7 @@
               <h3 class="event-title">Wedding Reception</h3>
               <p class="event-telugu telugu">వివాహ విందు</p>
               <p class="event-place">Karimnagar, Telangana</p>
-              <button class="calendar-btn" data-title="Wedding Reception - Dheeraj Kumar Bondugula & Karunya Thanuku" data-start="20270225" data-end="20270226">Add to Calendar</button>
+              <button class="calendar-btn" data-title="Wedding Reception - Dheeraj Kumar Bondugula & Karunya Thanuku" data-start="20270225" data-end="20270226" data-location="Karimnagar, Telangana, India">Add to Calendar</button>
             </div>
             <span class="event-emblem" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 8c7 7 10 12 10 18a10 10 0 1 1-20 0c0-6 3-11 10-18z"/><path d="M24 21c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z"/></svg></span>
           </article>
@@ -720,12 +739,26 @@
       <div class="venue-card reveal">
         <p class="eyebrow">Your Guest Guide</p>
         <h2 class="section-title">Getting Here</h2>
-        <p class="section-intro">Everything you need to join us for our wedding celebrations in Karimnagar.</p>
-        <p class="venue-name">Travel to Karimnagar</p>
-        <p class="venue-note">Karimnagar, Telangana &bull; Wedding venue details to be announced</p>
-        <div class="venue-actions">
-          <a class="venue-link" href="https://maps.google.com/?q=Karimnagar,Telangana" target="_blank" rel="noopener noreferrer">View on Maps</a>
-          <a class="venue-link" href="https://maps.google.com/maps/dir//Karimnagar,Telangana" target="_blank" rel="noopener noreferrer">Get Directions</a>
+        <p class="section-intro">The engagement and wedding will be in Godavarikhani, while Sangeeth, Haldi, and the wedding reception will be in Karimnagar. Venue details will be shared when confirmed.</p>
+        <div class="venue-destinations">
+          <div class="venue-destination">
+            <p class="venue-name">Travel to Godavarikhani</p>
+            <p class="venue-note">Godavarikhani, Telangana &bull; Engagement and wedding venue details to be announced</p>
+            <div class="venue-actions">
+              <a class="venue-link" href="https://maps.google.com/?q=Godavarikhani,Telangana" target="_blank" rel="noopener noreferrer">View on Maps</a>
+              <a class="venue-link" href="https://maps.google.com/maps/dir//Godavarikhani,Telangana" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+          <div class="venue-destination">
+            <p class="venue-name">Travel to Karimnagar</p>
+            <p class="venue-note">Karimnagar, Telangana &bull; Sangeeth, Haldi, and wedding reception</p>
+            <div class="venue-actions">
+              <a class="venue-link" href="https://maps.google.com/?q=Karimnagar,Telangana" target="_blank" rel="noopener noreferrer">View on Maps</a>
+              <a class="venue-link" href="https://maps.google.com/maps/dir//Karimnagar,Telangana" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            </div>
+          </div>
+        </div>
+        <div class="venue-actions venue-rsvp">
           <a class="venue-link" href="https://wa.me/?text=We%20are%20delighted%20to%20attend%20Dheeraj%20Kumar%20Bondugula%20%26%20Karunya%20Thanuku%27s%20wedding!" target="_blank" rel="noopener noreferrer">RSVP</a>
         </div>
       </div>
@@ -859,7 +892,7 @@
           var url = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
             encodeURIComponent(button.dataset.title) + "&dates=" + button.dataset.start + "/" + button.dataset.end +
             "&details=" +             encodeURIComponent("You are cordially invited to the wedding celebrations of Dheeraj Kumar Bondugula & Karunya Thanuku.") +
-            "&location=" + encodeURIComponent("Karimnagar, Telangana, India");
+            "&location=" + encodeURIComponent(button.dataset.location);
           window.open(url, "_blank", "noopener,noreferrer");
         });
       });
